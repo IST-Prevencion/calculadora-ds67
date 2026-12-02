@@ -1638,18 +1638,42 @@
       return;
     }
 
-    // Período 3 sin trabajadores: no hay margen de días que mostrar, solo si la tasa cumple la meta
+    // Período 3 sin trabajadores: no hay margen de días que mostrar (la tasa sería días ÷ 0).
+    // El número grande pasa a ser la tasa total, que depende solo de los Períodos 1 y 2.
     if (val('masa3') === 0 && ultimoCalculo) {
-      const dentro = ultimoCalculo.tasaTotal <= metaVal;
-      heroCard.className = 'card hero-card' + (dentro ? ' ok' : ' exceeded');
-      leadEl.textContent = 'Período 3 sin trabajadores — no hay días perdidos que gestionar';
-      kpiVal.textContent = '—';
-      kpiLbl.textContent = '';
-      recEl.innerHTML =
-        'ℹ️ La masa del Período 3 es 0, así que su tasa cuenta como 0 y el resultado depende solo de los Períodos 1 y 2. ' +
-        (metaAuto ? '' : dentro
-          ? `Tu tasa proyectada (<strong>${tasaTotalTxt} pts</strong>) está dentro de tu meta (${metaVal.toLocaleString('es-CL')}).`
-          : `Tu tasa proyectada (<strong>${tasaTotalTxt} pts</strong>) supera tu meta (${metaVal.toLocaleString('es-CL')}) y ya no se puede corregir en este ciclo.`);
+      const dentro = metaAuto || ultimoCalculo.tasaTotal <= metaVal;
+      const dias3 = val('dias3') ?? 0;
+      const casos3 = casosIMPeriodo(3);
+      const conflicto = dias3 > 0 || casos3 > 0;   // datos que no pueden existir sin trabajadores
+      kpiVal.textContent = tasaTotalTxt;
+      kpiLbl.textContent = 'puntos de tasa (solo Períodos 1 y 2)';
+      const linkMasa = '<span class="link-campo" onclick="irACampo(\'masa3\')">promedio de trabajadores del Período 3</span>';
+      const textoMeta = metaAuto ? '' : dentro
+        ? ` Tu tasa proyectada (<strong>${tasaTotalTxt} pts</strong>) está dentro de tu meta (${metaVal.toLocaleString('es-CL')}).`
+        : ` Tu tasa proyectada (<strong>${tasaTotalTxt} pts</strong>) supera tu meta (${metaVal.toLocaleString('es-CL')}) y ya no se puede corregir en este ciclo.`;
+      if (conflicto) {
+        const queHay = [
+          dias3 > 0 ? `${dias3.toLocaleString('es-CL')} ${dias3 === 1 ? 'día perdido' : 'días perdidos'}` : '',
+          casos3 > 0 ? `${casos3} ${casos3 === 1 ? 'caso' : 'casos'} de invalidez o muerte` : '',
+        ].filter(Boolean).join(' y ');
+        heroCard.className = 'card hero-card warning';
+        leadEl.textContent = `Revisa el Período 3: tiene ${queHay} pero 0 trabajadores`;
+        recEl.innerHTML =
+          `⚠️ Con 0 trabajadores la tasa del Período 3 no se puede calcular (no se puede dividir por 0), así que ` +
+          (((dias3 === 1 && casos3 === 0) || (dias3 === 0 && casos3 === 1))
+            ? `<strong>ese ${queHay} no se está contando</strong>`
+            : `<strong>esos ${queHay} no se están contando</strong>`) +
+          `: su tasa queda en 0 y el resultado ` +
+          `(${tasaTotalTxt} pts, cotización ${cotizTxt}) depende solo de los Períodos 1 y 2. ` +
+          `Si la empresa sí tuvo trabajadores, escribe el ${linkMasa} para ver cuántos días quedan disponibles.` +
+          textoMeta;
+      } else {
+        heroCard.className = 'card hero-card' + (dentro ? ' ok' : ' exceeded');
+        leadEl.textContent = 'Período 3 sin trabajadores: no hay días perdidos que gestionar';
+        recEl.innerHTML =
+          'ℹ️ La masa del Período 3 es 0, así que su tasa cuenta como 0 y el resultado depende solo de los Períodos 1 y 2.' +
+          textoMeta;
+      }
       barWrap.style.display = 'none';
       return;
     }
@@ -1859,7 +1883,9 @@
     if (masa3 === 0) {
       // Sin trabajadores en el P3 no hay días que gestionar: el resultado depende solo de P1 y P2
       resVal.textContent = '—';
-      resSub.textContent = 'Período 3 sin trabajadores (masa 0): no hay días perdidos que gestionar';
+      resSub.textContent = ((val('dias3') ?? 0) > 0 || casosIMPeriodo(3) > 0)
+        ? 'Período 3 con masa 0: sus días perdidos no se pueden contar (revisa la masa)'
+        : 'Período 3 sin trabajadores (masa 0): no hay días perdidos que gestionar';
       box.className = 'result-box colchon';
       ocultarInsights();
       return;
@@ -2154,7 +2180,9 @@
     const detalle = sinIcono(recClon.textContent).replace(/en el Paso 1/g, 'en la calculadora');
 
     let kpiDias = '—', kpiDiasSub = meta === null ? 'Ya está en el tramo más alto' : 'Faltan datos para calcularlo';
-    if (masas[2] === 0) { kpiDiasSub = 'Período 3 sin trabajadores'; }
+    // Período 3 con masa 0 pero con días o casos: no se pueden contar (sería dividir por 0)
+    const conflictoP3 = masas[2] === 0 && (dias[2] > 0 || casos[2] > 0);
+    if (masas[2] === 0) { kpiDiasSub = conflictoP3 ? 'Período 3 con masa 0: revise el dato' : 'Período 3 sin trabajadores'; }
     else if (k) {
       kpiDias = num(Math.floor(k.colchon));
       kpiDiasSub = k.colchon >= 0
@@ -2196,8 +2224,14 @@
     // ── 2. Días por gestionar en el Período 3 ─────────────────
     html += `<div class="inf-seccion"><h3><span class="inf-num">2</span>Días por gestionar en el Período 3 (en curso, ${anios[2]})</h3>`;
     if (masas[2] === 0) {
-      html += `<p>La masa del Período 3 es <strong>0</strong> (sin trabajadores), así que no hay días perdidos que gestionar.
-        Su tasa cuenta como 0 y el resultado depende solo de los Períodos 1 y 2.</p>`;
+      html += conflictoP3
+        ? `<p>La masa del Período 3 es <strong>0</strong>, pero se ingresaron
+            ${dias[2] > 0 ? `<strong>${num(dias[2])} días perdidos</strong>` : ''}${dias[2] > 0 && casos[2] > 0 ? ' y ' : ''}${casos[2] > 0 ? `<strong>${num(casos[2])} casos de invalidez o muerte</strong>` : ''}.
+            Con 0 trabajadores la tasa no se puede calcular (no se divide por 0), así que <strong>esos datos no se contaron</strong>:
+            la tasa del Período 3 quedó en 0 y el resultado depende solo de los Períodos 1 y 2.
+            Revise el promedio de trabajadores del Período 3: si la empresa tuvo trabajadores, el resultado cambia.</p>`
+        : `<p>La masa del Período 3 es <strong>0</strong> (sin trabajadores), así que no hay días perdidos que gestionar.
+            Su tasa cuenta como 0 y el resultado depende solo de los Períodos 1 y 2.</p>`;
       if (meta !== null && !metaAuto) {
         html += `<p>Con una tasa total de <strong>${num(c.tasaTotal)} pts</strong>, la empresa
           ${c.tasaTotal <= meta ? '<strong>cumple</strong>' : '<strong>no cumple</strong>'} la meta de ${num(meta)} pts.</p>`;
