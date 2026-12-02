@@ -53,45 +53,39 @@
     .header-left h1 { font-size: 1rem; font-weight: 700; color: #fff; }
     .header-left p  { font-size: 0.67rem; color: #F0BEE0; margin-top: 1px; }
 
-    .meta-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #FDF2ED;
-      border: 1px solid #FF9A3D;
-      border-radius: 8px;
-      padding: 5px 12px;
-    }
+    .header-botones { display: flex; gap: 8px; align-items: center; }
 
-    .meta-bar-icon { font-size: 1.2rem; }
-    .meta-bar-label { line-height: 1.2; }
-    .meta-bar-label span:first-child {
-      display: block; font-size: 0.62rem; color: #5E1378; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.4px;
+    /* ── PASO 1: META (dentro de la tarjeta de ingreso) ──────
+       Antes estaba en el encabezado morado y la gente no la veía. */
+    .paso-num {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #FF7C00; color: #fff; font-size: 0.72rem; font-weight: 700;
     }
-
-    .meta-bar input {
-      width: 96px; padding: 5px 10px;
-      border: 2px solid #FF7C00; border-radius: 6px;
-      font-size: 1.1rem; font-weight: 700; text-align: center;
-      background: white; color: #5E1378;
-      transition: border-color 0.2s, box-shadow 0.2s;
+    .meta-paso {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #FDF2ED; border: 1.5px solid #FF9A3D; border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 10px;
     }
-    .meta-bar input::placeholder { color: #94a3b8; font-size: 0.8rem; font-weight: 400; }
-
-    /* Pulso de atención mientras el campo está vacío — se detiene al llenarlo o al hacer foco */
-    @keyframes pulso-campo {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255,124,0,0.75); }
-      50%      { box-shadow: 0 0 0 7px rgba(255,124,0,0); }
+    .meta-pregunta { display: flex; align-items: flex-start; gap: 8px; flex: 1 1 260px; }
+    .meta-pregunta strong { display: block; font-size: 0.8rem; color: #5E1378; }
+    .meta-pregunta small  { display: block; font-size: 0.66rem; color: #64748b; line-height: 1.35; margin-top: 1px; }
+    .meta-controles { display: flex; gap: 6px; align-items: center; flex: 0 1 auto; }
+    #meta-select {
+      padding: 6px 8px; border: 2px solid #FF7C00; border-radius: 6px; background: #fff;
+      font-size: 0.78rem; font-weight: 600; color: #5E1378; cursor: pointer; max-width: 100%;
     }
-    .meta-bar input:placeholder-shown { animation: pulso-campo 1.6s ease-in-out infinite; }
-
-    .meta-bar input:focus {
-      outline: none; border-color: #FF9A3D;
-      box-shadow: 0 0 0 2px rgba(255,124,0,0.25);
-      animation: none;
+    #meta-select:focus { outline: none; box-shadow: 0 0 0 3px rgba(255,124,0,0.25); }
+    #meta-tasa {
+      width: 120px; padding: 5px 8px; border: 2px solid #FF7C00; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; color: #5E1378; text-align: center;
     }
-    .meta-bar input.invalida { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.2); }
+    #meta-tasa.invalida { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.2); }
+    .paso-titulo {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #5E1378;
+    }
+    .meta-auto-nota { display: block; margin-top: 5px; font-size: 0.66rem; color: #64748b; }
 
     .btn-reset {
       padding: 6px 14px; background: #fff; color: #5E1378;
@@ -496,9 +490,30 @@
     }
 
     /* ── RESPONSIVE ──────────────────────────────────────── */
+    /* Bajo 1200 px: una sola columna y scroll normal de la página. Antes la columna
+       izquierda conservaba su scroll interno y la tabla de datos quedaba cortada. */
     @media (max-width: 1200px) {
-      .main { grid-template-columns: 1fr; overflow-y: auto; }
-      html, body { overflow: auto; }
+      html, body { overflow: auto; height: auto; }
+      .page { display: block; height: auto; }
+      .main { grid-template-columns: 1fr; overflow: visible; }
+      .left-col, .right-col { overflow: visible; }
+    }
+
+    /* Celular: el encabezado se reacomoda en vez de salirse de la pantalla */
+    @media (max-width: 700px) {
+      .header { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+      .header-left { flex: 1 1 100%; }
+      .header-left h1 { font-size: 0.9rem; }
+      .header-botones { flex: 1 1 100%; justify-content: flex-end; }
+      .main { padding: 8px; }
+      .card { padding: 9px 10px; }
+      .meta-controles, #meta-select { width: 100%; }
+      td:first-child { white-space: normal; font-size: 0.7rem; }
+      th:first-child { width: 30% !important; }   /* el HTML le da 190px fijos */
+      td, th { padding-left: 3px; padding-right: 3px; }
+      input[type="number"] { padding: 3px 2px; font-size: 0.74rem; }
+      .tramos-scroll-wrap { overflow-x: auto; }
+      .empresa-row { flex-wrap: wrap; }
     }
 
     /* ── HERO CARD (KPI principal) ────────────────────────── */
@@ -565,25 +580,126 @@
     }
     .btn-pdf:hover { background: rgba(255,255,255,0.2); color: #fff; }
 
-    /* ── IMPRESIÓN ───────────────────────────────────────── */
+    /* ── EMPRESA (opcional, solo para el informe) ────────── */
+    .empresa-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .empresa-row label { font-size: 0.7rem; font-weight: 700; color: #5E1378; white-space: nowrap; }
+    .empresa-row label span { font-weight: 400; color: #94a3b8; font-size: 0.62rem; }
+    .empresa-row input {
+      flex: 1; padding: 4px 8px; border: 1px solid #c8d3e0; border-radius: 4px;
+      font-size: 0.75rem; font-family: inherit;
+    }
+    .empresa-row input:focus { outline: none; border-color: #FF7C00; }
+
+    /* ── INFORME PDF ─────────────────────────────────────────
+       Solo se ve al imprimir / "Guardar PDF". En pantalla queda oculto.
+       Se arma con generarInforme() justo antes de imprimir. */
+    #informe { display: none; }
+
     @media print {
-      html, body { overflow: visible !important; height: auto !important; background: #fff !important; }
-      .page { display: block !important; height: auto !important; }
-      .header { background: #5E1378 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .main { display: block !important; padding: 8px !important; }
-      .left-col, .right-col { overflow: visible !important; }
-      .left-col { overflow-y: visible !important; }
-      .tramos-scroll-wrap { max-height: none !important; overflow: visible !important; }
-      .btn-pdf, .btn-reset, .btn-analisis, .btn-toggle-tramos, .btn-toggle-formula { display: none !important; }
-      .card { break-inside: avoid; box-shadow: none !important; }
-      /* El aviso legal debe verse claro en el PDF impreso, no solo en pantalla */
-      .disclaimer-bar {
-        background: #fef3c7 !important; border: 2px solid #b45309 !important;
-        border-radius: 4px; color: #78350f !important;
-        font-size: 0.75rem !important; padding: 8px 14px !important;
-        margin-bottom: 6px;
+      @page {
+        size: A4; margin: 11mm 13mm 13mm 13mm;
+        @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 7.5pt 'Segoe UI', Arial, sans-serif; color: #64748b; }
       }
+      html, body { overflow: visible !important; height: auto !important; background: #fff !important; }
+      .page { display: none !important; }
+      #informe { display: block !important; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    #informe { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; font-size: 9.2pt; line-height: 1.35; }
+    #informe h3 {
+      font-size: 11pt; color: #5E1378; margin: 11px 0 5px; padding-bottom: 3px;
+      border-bottom: 2px solid #FF7C00;
+    }
+    #informe h3 .inf-num {
+      display: inline-block; background: #5E1378; color: #fff; border-radius: 50%;
+      width: 18px; height: 18px; line-height: 18px; text-align: center; font-size: 8.5pt; margin-right: 6px;
+    }
+    #informe p { margin: 4px 0; }
+    #informe strong { color: #5E1378; }
+    .inf-seccion { break-inside: avoid; }
+
+    .inf-header {
+      display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+      background: linear-gradient(135deg, #5E1378 0%, #702FA0 100%);
+      border-bottom: 3px solid #FF7C00; border-radius: 6px 6px 0 0; color: #fff;
+    }
+    .inf-logo { height: 38px; background: #fff; border-radius: 4px; padding: 3px 6px; }
+    .inf-titulos { flex: 1; }
+    .inf-titulo { font-size: 13.5pt; font-weight: 700; }
+    .inf-subtitulo { font-size: 8pt; color: #F0BEE0; }
+    .inf-fecha { font-size: 8pt; text-align: right; color: #F0BEE0; }
+    .inf-fecha strong { color: #fff !important; font-size: 9pt; }
+    .inf-empresa {
+      display: flex; justify-content: space-between; gap: 10px;
+      background: #eef2f9; padding: 6px 14px; font-size: 9pt; border-radius: 0 0 6px 6px;
+    }
+    .inf-aviso {
+      margin-top: 8px; background: #fef3c7; border: 1.5px solid #b45309; color: #78350f;
+      border-radius: 4px; padding: 6px 10px; font-size: 8.5pt;
+    }
+    .inf-aviso strong { color: #78350f !important; }
+
+    .inf-estado {
+      border-left: 5px solid #5E1378; background: #f5f3f9; border-radius: 0 6px 6px 0;
+      padding: 8px 12px; margin-top: 4px;
+    }
+    .inf-estado .inf-estado-titulo { font-size: 11pt; font-weight: 700; color: #5E1378; margin-bottom: 3px; }
+    .inf-estado.ok       { border-color: #15803d; background: #f0fdf4; }
+    .inf-estado.ok .inf-estado-titulo { color: #15803d; }
+    .inf-estado.warning  { border-color: #b45309; background: #fffbeb; }
+    .inf-estado.warning .inf-estado-titulo { color: #b45309; }
+    .inf-estado.tight    { border-color: #c2410c; background: #fff7ed; }
+    .inf-estado.tight .inf-estado-titulo { color: #c2410c; }
+    .inf-estado.exceeded { border-color: #b91c1c; background: #fff5f5; }
+    .inf-estado.exceeded .inf-estado-titulo { color: #b91c1c; }
+
+    .inf-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .inf-kpi { border: 1px solid #dde3ec; border-top: 3px solid #5E1378; border-radius: 4px; padding: 6px 8px; }
+    .inf-kpi.naranjo { border-top-color: #FF7C00; }
+    .inf-kpi-label { font-size: 7.5pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px; }
+    .inf-kpi-valor { font-size: 16pt; font-weight: 700; color: #5E1378; line-height: 1.2; }
+    .inf-kpi.naranjo .inf-kpi-valor { color: #CC5200; }
+    .inf-kpi-sub { font-size: 7.8pt; color: #475569; }
+
+    .inf-tabla { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 4px; }
+    .inf-tabla th {
+      background: #5E1378; color: #fff; font-weight: 600; text-align: left;
+      padding: 4px 7px; font-size: 8.3pt;
+    }
+    .inf-tabla th small { font-weight: 400; color: #F0BEE0; display: block; font-size: 7pt; }
+    .inf-tabla td { padding: 3px 7px; border-bottom: 1px solid #e2e8f0; vertical-align: top; background: #fff; }
+    .inf-tabla td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .inf-tabla tr.destacada td { background: #FDF2ED; font-weight: 700; }
+    .inf-tabla tr.meta td { background: #eef2f9; }
+    .inf-tabla tr.sub td { color: #64748b; font-size: 8pt; }
+    .inf-tabla td.etiqueta { color: #334155; }
+    .inf-tabla td.etiqueta small { display: block; color: #64748b; font-size: 7.8pt; }
+
+    .inf-barra { height: 10px; background: #dcfce7; border-radius: 5px; overflow: hidden; display: flex; margin: 3px 0 1px; }
+    .inf-barra-usado { background: #b91c1c; height: 100%; }
+    .inf-barra-leyenda { font-size: 7.8pt; color: #475569; display: flex; justify-content: space-between; }
+
+    .inf-accion {
+      margin-top: 6px; background: #eef2f9; border-left: 4px solid #FF7C00;
+      border-radius: 0 5px 5px 0; padding: 6px 10px; font-size: 8.8pt;
+    }
+    .inf-accion ul { margin: 3px 0 0 16px; }
+    .inf-accion li { margin: 2px 0; }
+
+    .inf-pasos { margin: 4px 0 0 18px; }
+    .inf-pasos li { margin: 3px 0; }
+    .inf-pasos .inf-formula { font-family: Consolas, 'Courier New', monospace; font-size: 8.5pt; color: #334155; }
+
+    .inf-glosario { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px 12px; font-size: 8.2pt; line-height: 1.3; }
+    .inf-glosario div strong { display: block; }
+
+    .inf-notas { margin: 4px 0 0 16px; font-size: 8.5pt; color: #334155; }
+    .inf-notas li { margin: 2px 0; }
+
+    .inf-pie {
+      margin-top: 10px; padding-top: 5px; border-top: 1px solid #cbd5e1; break-inside: avoid;
+      font-size: 7.5pt; color: #64748b; display: flex; justify-content: space-between; gap: 10px;
     }
   </style>
 </head>
@@ -600,19 +716,10 @@
       </div>
     </div>
 
-    <div class="meta-bar">
-      <span class="meta-bar-icon">🎯</span>
-      <div class="meta-bar-label">
-        <span>Meta Objetivo</span>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
-        <span style="font-size:0.62rem; color:#CC5200; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">Tasa total a no superar</span>
-        <input type="number" id="meta-tasa" min="0" step="0.01" placeholder="ej: 64" oninput="recalcular()">
-      </div>
-    </div>
-
-    <button class="btn-pdf" onclick="window.print()">🖨️ Guardar PDF</button>
+    <div class="header-botones">
+    <button class="btn-pdf" onclick="window.print()" title="Genera un informe de 2 páginas para guardar como PDF o imprimir">📄 Descargar informe PDF</button>
     <button class="btn-reset" onclick="resetear()">Limpiar</button>
+    </div>
   </div>
 
   <!-- ── AVISO LEGAL ──────────────────────────────────────── -->
@@ -654,7 +761,26 @@
       </div>
 
       <div class="card">
-        <h2>Ingreso de Datos por Período</h2>
+        <h2>Ingreso de Datos</h2>
+
+        <!-- PASO 1: meta. Se elige por cotización (lo que la gente conoce), no por puntos.
+             El valor real queda en #meta-tasa (puntos), que es lo que usa el cálculo. -->
+        <div class="meta-paso">
+          <div class="meta-pregunta">
+            <span class="paso-num">1</span>
+            <div>
+              <strong>🎯 ¿Qué cotización adicional no quieres superar?</strong>
+              <small>Opcional. Si no eliges, la calculadora muestra cuántos días quedan antes de subir del tramo en que estás.</small>
+            </div>
+          </div>
+          <div class="meta-controles">
+            <select id="meta-select" onchange="cambiarMetaSelect()"></select>
+            <input type="number" id="meta-tasa" min="0" step="0.01" placeholder="puntos, ej: 60"
+                   oninput="recalcular()" style="display:none" title="Tasa total (en puntos) que no quieres superar">
+          </div>
+        </div>
+
+        <div class="paso-titulo"><span class="paso-num">2</span> Trabajadores y días perdidos de cada período</div>
         <div class="periodo-info">
           ℹ️ Cada período dura 12 meses: empieza el <strong>1 de julio</strong> y termina el <strong>30 de junio del año siguiente</strong>
           (ejemplo: si empieza en julio de 2024, termina en junio de <strong>2025</strong>, no en 2024).
@@ -671,16 +797,16 @@
           </thead>
           <tbody>
             <tr>
-              <td>Masa (N° trabajadores)</td>
-              <td><input type="number" id="masa1" min="0" placeholder="0" oninput="recalcular()"></td>
-              <td><input type="number" id="masa2" min="0" placeholder="0" oninput="recalcular()"></td>
-              <td><input type="number" id="masa3" min="0" placeholder="0" oninput="recalcular()"></td>
+              <td title="Promedio de trabajadores del período (suma de los trabajadores declarados cada mes ÷ 12)">Promedio anual de trabajadores (masa)</td>
+              <td><input type="number" id="masa1" min="0" placeholder="" oninput="recalcular()"></td>
+              <td><input type="number" id="masa2" min="0" placeholder="" oninput="recalcular()"></td>
+              <td><input type="number" id="masa3" min="0" placeholder="" oninput="recalcular()"></td>
             </tr>
             <tr>
               <td>Días Perdidos</td>
-              <td><input type="number" id="dias1" min="0" placeholder="0" oninput="recalcular()"></td>
-              <td><input type="number" id="dias2" min="0" placeholder="0" oninput="recalcular()"></td>
-              <td><input type="number" id="dias3" min="0" placeholder="0" oninput="recalcular()"></td>
+              <td><input type="number" id="dias1" min="0" placeholder="" oninput="recalcular()"></td>
+              <td><input type="number" id="dias2" min="0" placeholder="" oninput="recalcular()"></td>
+              <td><input type="number" id="dias3" min="0" placeholder="" oninput="recalcular()"></td>
             </tr>
             <tr class="ts-it-row">
               <td>🔒 Tasa Siniestralidad <span style="font-weight:400; font-size:0.62rem; color:#94a3b8;">(calculado)</span></td>
@@ -759,6 +885,11 @@
         <div class="aviso-incompleto" id="aviso-incompleto">
           ⚠ Faltan períodos — la Tasa Total se calcula sobre 3 períodos. Los períodos vacíos se consideran 0.
         </div>
+        <div class="aviso-incompleto" id="aviso-masa0"></div>
+        <div class="empresa-row">
+          <label for="empresa-nombre">Empresa <span>(opcional, sale en el informe PDF)</span></label>
+          <input type="text" id="empresa-nombre" maxlength="80" placeholder="ej: Constructora Ejemplo SpA">
+        </div>
       </div>
 
     </div>
@@ -787,7 +918,7 @@
             <tr>
               <th>Tramo Siniestralidad</th>
               <th>Adicional DS67</th>
-              <th title="Cotización básica 0,93% + Adicional DS67">Total a pagar</th>
+              <th title="Cotización básica 0,90% + Ley SANNA 0,03% + Adicional DS67">Total a pagar</th>
               <th id="th-costo" title="Costo mensual estimado, deducido de tu tasa y monto actuales">Costo mensual</th>
               <th>Estado</th>
             </tr>
@@ -820,41 +951,6 @@
         <button class="btn-toggle-tramos" id="btn-tramos" onclick="toggleTramos()">
           ▼ Ver todos los tramos (16 más)
         </button>
-      </div>
-
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; cursor:pointer;" onclick="toggleTablaIM()">
-          <h2 style="margin-bottom:0">Tabla Factor IM → Tasa IM (Art. 2° j DS67)</h2>
-          <span class="im-toggle-chevron" id="chevron-tabla-im" style="background:#FF7C00;">▼</span>
-        </div>
-        <div id="tabla-im-wrap" style="display:none">
-          <div class="tramos-scroll-wrap">
-            <table class="tabla-tramos" id="tabla-im-mini">
-              <thead>
-                <tr>
-                  <th>Promedio de Factores de Invalideces y Muertes</th>
-                  <th>Tasa IM</th>
-                  <th>Estado</th>
-                </tr>
-              </thead>
-              <tbody id="tabla-im-body">
-                <tr data-min="0.00" data-max="0.11"><td>0,00 a 0,10</td><td class="td-total">0</td><td id="estado-im-0">—</td></tr>
-                <tr data-min="0.11" data-max="0.31"><td>0,11 a 0,30</td><td class="td-total">35</td><td id="estado-im-1">—</td></tr>
-                <tr data-min="0.31" data-max="0.51"><td>0,31 a 0,50</td><td class="td-total">70</td><td id="estado-im-2">—</td></tr>
-                <tr data-min="0.51" data-max="0.71"><td>0,51 a 0,70</td><td class="td-total">105</td><td id="estado-im-3">—</td></tr>
-                <tr data-min="0.71" data-max="0.91"><td>0,71 a 0,90</td><td class="td-total">140</td><td id="estado-im-4">—</td></tr>
-                <tr data-min="0.91" data-max="1.21"><td>0,91 a 1,20</td><td class="td-total">175</td><td id="estado-im-5">—</td></tr>
-                <tr data-min="1.21" data-max="1.51"><td>1,21 a 1,50</td><td class="td-total">210</td><td id="estado-im-6">—</td></tr>
-                <tr data-min="1.51" data-max="1.81"><td>1,51 a 1,80</td><td class="td-total">245</td><td id="estado-im-7">—</td></tr>
-                <tr data-min="1.81" data-max="2.11"><td>1,81 a 2,10</td><td class="td-total">280</td><td id="estado-im-8">—</td></tr>
-                <tr data-min="2.11" data-max="2.41"><td>2,11 a 2,40</td><td class="td-total">315</td><td id="estado-im-9">—</td></tr>
-                <tr data-min="2.41" data-max="2.71"><td>2,41 a 2,70</td><td class="td-total">350</td><td id="estado-im-10">—</td></tr>
-                <tr data-min="2.71" data-max="999999"><td>2,71 y más</td><td class="td-total">385</td><td id="estado-im-11">—</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tabla-im-nota">ℹ️ Es una tabla por tramos (Art. 2° letra j del DS67), no proporcional: subir de tramo agrega ese valor de golpe.</div>
-        </div>
       </div>
 
       <div class="card" id="card-detalle" style="display:none">
@@ -935,10 +1031,48 @@
 
       </div>
 
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; cursor:pointer;" onclick="toggleTablaIM()">
+          <h2 style="margin-bottom:0">Tabla de invalideces y muertes → puntos (Art. 2° j DS67)</h2>
+          <span class="im-toggle-chevron" id="chevron-tabla-im" style="background:#FF7C00;">▼</span>
+        </div>
+        <div id="tabla-im-wrap" style="display:none">
+          <div class="tramos-scroll-wrap">
+            <table class="tabla-tramos" id="tabla-im-mini">
+              <thead>
+                <tr>
+                  <th>Promedio de Factores de Invalideces y Muertes</th>
+                  <th>Tasa IM</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-im-body">
+                <tr data-min="0.00" data-max="0.11"><td>0,00 a 0,10</td><td class="td-total">0</td><td id="estado-im-0">—</td></tr>
+                <tr data-min="0.11" data-max="0.31"><td>0,11 a 0,30</td><td class="td-total">35</td><td id="estado-im-1">—</td></tr>
+                <tr data-min="0.31" data-max="0.51"><td>0,31 a 0,50</td><td class="td-total">70</td><td id="estado-im-2">—</td></tr>
+                <tr data-min="0.51" data-max="0.71"><td>0,51 a 0,70</td><td class="td-total">105</td><td id="estado-im-3">—</td></tr>
+                <tr data-min="0.71" data-max="0.91"><td>0,71 a 0,90</td><td class="td-total">140</td><td id="estado-im-4">—</td></tr>
+                <tr data-min="0.91" data-max="1.21"><td>0,91 a 1,20</td><td class="td-total">175</td><td id="estado-im-5">—</td></tr>
+                <tr data-min="1.21" data-max="1.51"><td>1,21 a 1,50</td><td class="td-total">210</td><td id="estado-im-6">—</td></tr>
+                <tr data-min="1.51" data-max="1.81"><td>1,51 a 1,80</td><td class="td-total">245</td><td id="estado-im-7">—</td></tr>
+                <tr data-min="1.81" data-max="2.11"><td>1,81 a 2,10</td><td class="td-total">280</td><td id="estado-im-8">—</td></tr>
+                <tr data-min="2.11" data-max="2.41"><td>2,11 a 2,40</td><td class="td-total">315</td><td id="estado-im-9">—</td></tr>
+                <tr data-min="2.41" data-max="2.71"><td>2,41 a 2,70</td><td class="td-total">350</td><td id="estado-im-10">—</td></tr>
+                <tr data-min="2.71" data-max="999999"><td>2,71 y más</td><td class="td-total">385</td><td id="estado-im-11">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tabla-im-nota">ℹ️ Es una tabla por tramos (Art. 2° letra j del DS67), no proporcional: subir de tramo agrega ese valor de golpe.</div>
+        </div>
+      </div>
     </div>
 
   </div><!-- /main -->
 </div><!-- /page -->
+
+<!-- ── INFORME PDF (solo impresión; lo llena generarInforme()) ── -->
+<div id="informe"></div>
 
 <script>
   // ── FIX POWER BI: evitar que el visual capture el teclado ─
@@ -1005,7 +1139,9 @@
 
     let html = '<div class="formula-calculo-titulo">Tasa IT — Incapacidades Temporales</div>';
     tasasIT.forEach((t, i) => {
-      html += t !== null
+      html += masas[i] === 0
+        ? `<div class="formula-linea">P${i+1}: sin trabajadores (masa 0) → <span class="fl-resultado">0,00</span></div>`
+        : t !== null
         ? `<div class="formula-linea">P${i+1}: (${dias[i]} días / ${masas[i]} trab.) × 100 = <span class="fl-resultado">${fmt2(t)}</span></div>`
         : `<div class="formula-linea">P${i+1}: sin datos → se considera 0</div>`;
     });
@@ -1142,7 +1278,8 @@
   function getFactorIM(i) {
     const masa = val('masa' + i);
     const el   = document.getElementById('factor_im' + i);
-    if (!masa || masa === 0) { el.value = ''; return null; }
+    // Sin masa o con masa 0 (sin trabajadores) el factor del período es 0
+    if (masa === null || masa <= 0) { el.value = ''; return null; }
 
     let suma = 0;
     let tieneCasos = false;
@@ -1159,10 +1296,16 @@
   }
 
   // Tasa IT por período = (Días/Masa) × 100, redondeada a 2 decimales (Art. 2° letra h)
+  // Masa 0 = período sin trabajadores: no hay días que dividir, su tasa es 0
+  // (y sigue contando como 1 de los 3 períodos del promedio).
   function getTasaperiodo(i) {
     const dias  = val('dias' + i);
     const masa  = val('masa' + i);
     const el    = document.getElementById('tasa' + i);
+    if (masa === 0) {
+      el.value = (0).toFixed(2);
+      return 0;
+    }
     if (dias !== null && masa !== null && masa > 0) {
       const calc = redondear2((dias / masa) * 100);
       el.value = calc.toFixed(2);
@@ -1180,6 +1323,46 @@
     } else {
       input.classList.remove('invalida');
     }
+  }
+
+  // ── META ────────────────────────────────────────────────────
+  // El usuario elige la meta por COTIZACIÓN (0,34%, 0,68%…) y se guarda su tope en
+  // puntos (64, 96…) en #meta-tasa, que es lo que usa el cálculo. "Otra meta" deja
+  // escribir puntos a mano (meta interna, ej. 60). Sin elegir nada → meta automática.
+  function poblarSelectMeta() {
+    const sel = document.getElementById('meta-select');
+    const fmt = v => v.toFixed(2).replace('.', ',') + '%';
+    let html = '<option value="">Automática: no subir del tramo actual</option>';
+    TRAMOS.slice(0, -1).forEach(t => {
+      html += `<option value="${t.max - 1}">${fmt(t.tasa)} adicional (${fmt(0.93 + t.tasa)} total) · hasta ${t.max - 1} pts</option>`;
+    });
+    html += '<option value="otra">Otra meta (escribir puntos)…</option>';
+    sel.innerHTML = html;
+  }
+
+  function cambiarMetaSelect() {
+    const sel   = document.getElementById('meta-select');
+    const input = document.getElementById('meta-tasa');
+    if (sel.value === 'otra') {
+      input.style.display = '';
+      input.value = '';
+      input.focus();
+    } else {
+      input.style.display = 'none';
+      input.value = sel.value;   // '' = automática
+    }
+    recalcular();
+  }
+
+  // Meta que usa el cálculo: la elegida, o si no hay, el tope del tramo actual
+  // (ej. 63 pts → 64). En el tramo más alto no hay tope → null.
+  function metaEsAuto() { return val('meta-tasa') === null; }
+  function getMeta() {
+    const m = val('meta-tasa');
+    if (m !== null) return m;
+    if (!ultimoCalculo) return null;
+    const idx = ultimoCalculo.tramoIdx;
+    return idx < TRAMOS.length - 1 ? TRAMOS[idx].max - 1 : null;
   }
 
   // Llena el selector "Tu tasa actual" con los 21 valores reales de "Total a pagar"
@@ -1281,6 +1464,29 @@
     texto.innerHTML = partes.join(' ');
   }
 
+  // Último cálculo hecho (lo usa el informe PDF)
+  let ultimoCalculo = null;
+  let ultimoColchon = null;
+
+  // Casos de incapacidad/muerte ingresados en un período (todas las categorías)
+  function casosIMPeriodo(i) {
+    let total = 0;
+    for (let cat = 1; cat <= 6; cat++) total += val(`im${cat}${i}`) ?? 0;
+    return total;
+  }
+
+  // Con masa 0 no puede haber días perdidos ni casos: si los hay, se avisa (y no se usan)
+  function actualizarAvisoMasaCero() {
+    const conflicto = [1, 2, 3].filter(i =>
+      val('masa' + i) === 0 && ((val('dias' + i) ?? 0) > 0 || casosIMPeriodo(i) > 0));
+    const el = document.getElementById('aviso-masa0');
+    if (conflicto.length === 0) { el.style.display = 'none'; return; }
+    const lista = conflicto.map(i => 'Período ' + i).join(' y ');
+    el.textContent = `⚠ ${lista}: la masa es 0 (sin trabajadores) pero hay días perdidos o casos ingresados. ` +
+      'Sin trabajadores no puede haber accidentes, así que esos datos no se consideran. Revisa la masa.';
+    el.style.display = 'block';
+  }
+
   function recalcular() {
     validarMeta();
 
@@ -1294,8 +1500,10 @@
 
     const validasIT = [t1, t2, t3].filter(v => v !== null);
     const aviso     = document.getElementById('aviso-incompleto');
+    actualizarAvisoMasaCero();
 
     if (validasIT.length === 0) {
+      ultimoCalculo = null;
       document.getElementById('res-tasa-total').textContent = '—';
       document.getElementById('res-cotizacion').textContent = '—';
       document.getElementById('res-detalle-tasa').textContent = '—';
@@ -1363,6 +1571,9 @@
       'Tramo: ' + tramoFinal.label + (recargo ? ' ⚠ +1 recargo' : '');
 
     actualizarFormulaCalculo({ t1, t2, t3, tsITcrudo, tsIT, im1, im2, im3, promedioFactorIM, tasaIM, tasaTotal });
+    // Se guarda para armar el informe PDF sin volver a leer el DOM
+    ultimoCalculo = { t1, t2, t3, im1, im2, im3, tsITcrudo, tsIT, promedioFactorIM, tasaIM, tasaTotal,
+                      tramoIdx, tramoFinal, recargo };
 
     const box = document.getElementById('box-cotizacion');
     box.className = 'result-box cotizacion';
@@ -1392,9 +1603,9 @@
       document.getElementById('hero-tramo').textContent = '—';
       document.getElementById('hero-cotiz').textContent = '—';
       document.getElementById('hero-recomendacion').innerHTML =
-        '👋 Para comenzar, ingresa la <span class="link-campo" onclick="irACampo(\'meta-tasa\')">Meta Objetivo</span> arriba y completa la ' +
-        '<span class="link-campo" onclick="irACampo(\'masa1\')">Masa</span> y ' +
-        '<span class="link-campo" onclick="irACampo(\'dias1\')">Días Perdidos</span> de los 3 períodos abajo.';
+        '👋 Para comenzar, completa los <span class="link-campo" onclick="irACampo(\'masa1\')">trabajadores (masa)</span> y los ' +
+        '<span class="link-campo" onclick="irACampo(\'dias1\')">días perdidos</span> de los 3 períodos. ' +
+        'Si quieres, elige también tu <span class="link-campo" onclick="irACampo(\'meta-select\')">meta</span> (Paso 1).';
       barWrap.style.display = 'none';
       return;
     }
@@ -1403,7 +1614,8 @@
     const tramoTxt   = document.getElementById('res-tramo').textContent.replace('Tramo: ', '').replace(/ ⚠.*/, '');
     const colchonTxt = document.getElementById('res-colchon').textContent;
     const colchonSub = document.getElementById('res-colchon-sub').textContent;
-    const metaVal    = val('meta-tasa');
+    const metaVal    = getMeta();
+    const metaAuto   = metaEsAuto();
 
     document.getElementById('hero-tasa').textContent  = tasaTotalTxt + ' pts';
     document.getElementById('hero-tramo').textContent = tramoTxt;
@@ -1416,10 +1628,28 @@
 
     if (metaVal === null) {
       heroCard.className = 'card hero-card';
-      leadEl.textContent = 'puntos de Tasa Siniestralidad';
+      // Solo pasa con meta automática en el tramo más alto (981+): no hay tope que cuidar
+      leadEl.textContent = 'Ya estás en el tramo más alto: la cotización no puede subir más';
       kpiVal.textContent = tasaTotalTxt;
+      kpiLbl.textContent = 'puntos de tasa de siniestralidad';
+      recEl.innerHTML = `⚠️ Con ${tasaTotalTxt} pts la empresa está en el tramo más alto (${cotizTxt}): la cotización no puede subir más. ` +
+        'Para ver cuántos días te separan de un tramo más bajo, elige una <span class="link-campo" onclick="irACampo(\'meta-select\')">meta</span> en el Paso 1.';
+      barWrap.style.display = 'none';
+      return;
+    }
+
+    // Período 3 sin trabajadores: no hay margen de días que mostrar, solo si la tasa cumple la meta
+    if (val('masa3') === 0 && ultimoCalculo) {
+      const dentro = ultimoCalculo.tasaTotal <= metaVal;
+      heroCard.className = 'card hero-card' + (dentro ? ' ok' : ' exceeded');
+      leadEl.textContent = 'Período 3 sin trabajadores — no hay días perdidos que gestionar';
+      kpiVal.textContent = '—';
       kpiLbl.textContent = '';
-      recEl.innerHTML = '💡 Ingresa una <span class="link-campo" onclick="irACampo(\'meta-tasa\')">Meta Objetivo</span> arriba para ver cuántos días de margen quedan disponibles.';
+      recEl.innerHTML =
+        'ℹ️ La masa del Período 3 es 0, así que su tasa cuenta como 0 y el resultado depende solo de los Períodos 1 y 2. ' +
+        (metaAuto ? '' : dentro
+          ? `Tu tasa proyectada (<strong>${tasaTotalTxt} pts</strong>) está dentro de tu meta (${metaVal.toLocaleString('es-CL')}).`
+          : `Tu tasa proyectada (<strong>${tasaTotalTxt} pts</strong>) supera tu meta (${metaVal.toLocaleString('es-CL')}) y ya no se puede corregir en este ciclo.`);
       barWrap.style.display = 'none';
       return;
     }
@@ -1451,7 +1681,7 @@
       heroCard.className = 'card hero-card exceeded';
       leadEl.textContent = '✖ Meta superada — margen de días ya imposible este período';
       kpiVal.textContent = colchonTxt;
-      kpiLbl.textContent = '';
+      kpiLbl.textContent = 'días de margen (negativo: la meta ya no se alcanza)';
       recEl.innerHTML = esPorIM
         ? `⚠️ La meta ya se superó en <strong>${deficitTxt} pts</strong> por las <strong>Incapacidades/Muertes</strong> ` +
           `registradas, sin importar los días perdidos. Reduce casos de invalidez o sube la meta.`
@@ -1477,7 +1707,7 @@
         ? `✖ Superaste tu meta interna en ${defTxt} ${defSing ? 'día' : 'días'} (tu cotización sigue en ${cotizTxt})`
         : `✖ Debes reducir ${defTxt} ${defSing ? 'día perdido' : 'días perdidos'} en el Período 3 para volver a ${metaCotizTxt}`;
       kpiVal.textContent = defTxt;
-      kpiLbl.textContent = '';
+      kpiLbl.textContent = defSing ? 'día sobre la meta' : 'días sobre la meta';
       recEl.innerHTML = mismaCotiz
         ? `⚠️ Superaste tu <strong>meta interna</strong> en <strong>${deficit.toLocaleString('es-CL')} ${defSing ? 'día' : 'días'}</strong>, ` +
           `pero tu cotización real <strong>no cambió</strong> — sigues en el tramo ${tramoTxt} (${cotizTxt}). ` +
@@ -1518,10 +1748,14 @@
       : estado === ' warning'
       ? '⚠ Te estás acercando al límite'
       : '⚠ Estás muy cerca del límite';
+    // Si la cotización sube antes de llegar a la meta, no se puede prometer "sin aumentar la cotización"
+    const subeAntesDeMeta = ultimoColchon && ultimoColchon.diasTramo !== null &&
+      ultimoColchon.diasTramo < (parseInt(colchonTxt.replace(/\D/g, ''), 10) || 0);
     leadEl.textContent = fraseEstado +
-      ` — puedes registrar ${colchonTxt} ${diaPalabra} perdido${esSingular ? '' : 's'} más sin aumentar la cotización`;
+      ` — puedes registrar ${colchonTxt} ${diaPalabra} perdido${esSingular ? '' : 's'} más ` +
+      (subeAntesDeMeta ? 'sin superar tu meta' : 'sin aumentar la cotización');
     kpiVal.textContent = colchonTxt;
-    kpiLbl.textContent = '';
+    kpiLbl.textContent = esSingular ? 'día perdido disponible en el Período 3' : 'días perdidos disponibles en el Período 3';
 
     // El ícono y el tono del mensaje siguen el mismo semáforo que el resto de la tarjeta
     const iconoRec = bajoDeTramo ? '📉' : estado === ' ok' ? '✅' : '⚠️';
@@ -1534,21 +1768,40 @@
     // decirlo aquí también evita tener que ir a buscarlo).
     const idxTramoActual = TRAMOS.findIndex(t => t.label === tramoTxt);
     const yaEsUltimoTramo = idxTramoActual === TRAMOS.length - 1;
-    const tramoSiguiente = (idxTramoActual >= 0 && !yaEsUltimoTramo)
-      ? TRAMOS[idxTramoActual + 1]
-      : null;
-    // Gatillo exacto: el colchón son los días que SÍ puedes registrar; uno más ya te pasa de tramo.
-    const diasGatillo = (parseInt(colchonTxt.replace(/\D/g, ''), 10) || 0) + 1;
-    const diasGatilloTxt = diasGatillo === 1 ? '1 día' : `${diasGatillo.toLocaleString('es-CL')} días`;
-    const avisoSubida = tramoSiguiente
-      ? `Si registras ${diasGatilloTxt} o más, la cotización subirá de ${cotizTxt} a ${tramoSiguiente.tasa.toFixed(2).replace('.', ',')}%.`
-      : yaEsUltimoTramo
-      ? `Ya estás en el tramo más alto (${cotizTxt}) — no puede subir más.`
-      : `Si lo superas, la empresa pasará al siguiente tramo, aumentando la cotización adicional.`;
+    // Gatillo de la META: el colchón son los días que SÍ puedes registrar; uno más pasa la meta.
+    const colchonNum = parseInt(colchonTxt.replace(/\D/g, ''), 10) || 0;
+    const diasTxtH = n => n === 1 ? '1 día' : `${n.toLocaleString('es-CL')} días`;
+    const diasGatilloTxt = diasTxtH(colchonNum + 1);
+    // Gatillo del TRAMO: desde cuántos días sube de verdad la cotización (puede no coincidir con la meta)
+    const kC = ultimoColchon;
+    let avisoSubida;
+    if (kC && kC.tramoSube && kC.diasTramo !== null) {
+      const tramoGatilloTxt = diasTxtH(kC.diasTramo + 1);
+      const subeTxt = `de ${cotizTxt} a ${kC.tramoSube.tasa.toFixed(2).replace('.', ',')}%`;
+      if (kC.diasTramo === colchonNum) {
+        // La meta está justo en el tope del tramo: pasar la meta = subir de tramo
+        avisoSubida = `Con ${diasTxtH(colchonNum)} más la tasa queda en ${metaVal.toLocaleString('es-CL')} puntos o menos; ` +
+          `con ${tramoGatilloTxt} o más llega a ${kC.puntosSube} puntos y la cotización sube ${subeTxt}.`;
+      } else if (kC.diasTramo < colchonNum) {
+        // La cotización sube ANTES de llegar a la meta (la meta está en un tramo más alto)
+        avisoSubida = `Ojo: con ${tramoGatilloTxt} o más la cotización sube ${subeTxt}, aunque sigas dentro de tu meta.`;
+      } else {
+        // La meta está dentro del tramo: pasarla no cambia la cotización todavía
+        avisoSubida = `Con ${diasGatilloTxt} o más superas tu meta, pero la cotización recién sube ${subeTxt} desde ${tramoGatilloTxt}.`;
+      }
+    } else if (yaEsUltimoTramo) {
+      avisoSubida = `Ya estás en el tramo más alto (${cotizTxt}) — no puede subir más.`;
+    } else {
+      avisoSubida = `Si lo superas, la empresa pasará al siguiente tramo, aumentando la cotización adicional.`;
+    }
     recEl.innerHTML =
       `${iconoRec} ${notaTramo}${prefijoRec}Puedes registrar ${estado === ' ok' ? 'hasta' : 'solo'} ` +
       `<strong>${colchonTxt} ${diaPalabra}</strong> perdido${esSingular ? '' : 's'} adicional${esSingular ? '' : 'es'} ` +
-      `en el Período 3. ${avisoSubida}`;
+      `en el Período 3. ${avisoSubida}` +
+      (metaAuto
+        ? `<span class="meta-auto-nota">🎯 Meta automática: no subir del tramo actual (hasta ${metaVal} pts). ` +
+          `Puedes elegir otra en el <span class="link-campo" onclick="irACampo('meta-select')">Paso 1</span>.</span>`
+        : '');
 
     // Barra de dos colores: verde = días restantes, rojo = días ya usados
     // (el verde se va "comiendo" a medida que se pierden días en el Período 3)
@@ -1580,16 +1833,18 @@
   }
 
   function actualizarColchon(t1, t2, t3, tsIM = 0, tsITreal = 0) {
-    const meta   = val('meta-tasa');
+    const meta   = getMeta();   // elegida o automática (tope del tramo actual)
     const masa3  = val('masa3');
     const dias3  = val('dias3');
     const box    = document.getElementById('box-colchon');
     const resVal = document.getElementById('res-colchon');
     const resSub = document.getElementById('res-colchon-sub');
+    ultimoColchon = null;
 
     if (meta === null) {
+      // Solo con meta automática en el tramo más alto (981+): no hay tope que cuidar
       resVal.textContent = '—';
-      resSub.textContent = 'ingresa la meta arriba';
+      resSub.textContent = 'ya está en el tramo más alto';
       box.className = 'result-box colchon';
       ocultarInsights();
       return;
@@ -1601,7 +1856,15 @@
       ocultarInsights();
       return;
     }
-    if (masa3 === null || masa3 === 0) {
+    if (masa3 === 0) {
+      // Sin trabajadores en el P3 no hay días que gestionar: el resultado depende solo de P1 y P2
+      resVal.textContent = '—';
+      resSub.textContent = 'Período 3 sin trabajadores (masa 0): no hay días perdidos que gestionar';
+      box.className = 'result-box colchon';
+      ocultarInsights();
+      return;
+    }
+    if (masa3 === null) {
       resVal.textContent = '—';
       resSub.textContent = 'ingresa la Masa del P3';
       box.className = 'result-box colchon';
@@ -1618,6 +1881,23 @@
     const diasActual = dias3 ?? 0;
     const colchon    = diasMax - diasActual;
 
+    // Días hasta que la COTIZACIÓN cambie de verdad (pasar el tope del tramo actual).
+    // No siempre coincide con la meta: con meta 60 en el tramo 33–64, pasar la meta
+    // no sube la cotización; recién sube al llegar a 65 puntos.
+    const tasaBase = tsITreal + tsIM;
+    let idxBase = TRAMOS.findIndex(t => tasaBase >= t.min && tasaBase < t.max);
+    if (idxBase < 0) idxBase = TRAMOS.length - 1;
+    const recargoCol = document.getElementById('chk-recargo')?.checked ?? false;
+    let diasTramo = null, puntosSube = null, tramoSube = null;
+    if (idxBase < TRAMOS.length - 1) {
+      const tope = TRAMOS[idxBase].max - 1;                       // ej. 64
+      const t3MaxTramo = (tope - tsIM + 0.4999) * 3 - t1 - t2;
+      diasTramo  = Math.max(0, Math.floor((t3MaxTramo / 100) * masa3 - diasActual));
+      puntosSube = TRAMOS[idxBase + 1].min;                        // ej. 65
+      tramoSube  = TRAMOS[Math.min(idxBase + 1 + (recargoCol ? 1 : 0), TRAMOS.length - 1)];
+    }
+    ultimoColchon = { meta, t3Max, diasMax, diasActual, colchon, diasTramo, puntosSube, tramoSube };
+
     const dias1v = val('dias1') ?? 0;
     const dias2v = val('dias2') ?? 0;
     const masa1v = val('masa1') ?? 0;
@@ -1627,7 +1907,10 @@
     const totalDiasUsados = diasUsadosP1P2 + diasActual;
 
     // ── Caja colchón — SIEMPRE muestra un número de días (puede ser negativo) ──
-    const pctUsadoPreview = diasMax > 0 ? (diasActual / diasMax) * 100 : 0;
+    // Los % se calculan con el máximo ENTERO que se muestra (ej. 53 días, no 53,5),
+    // para que el % usado cuadre con los días que ve el usuario.
+    const diasMaxEnt = Math.floor(diasMax);
+    const pctUsadoPreview = diasMaxEnt > 0 ? (diasActual / diasMaxEnt) * 100 : 0;
     resVal.textContent = Math.floor(colchon).toLocaleString('es-CL');
 
     if (t3Max < 0) {
@@ -1697,14 +1980,14 @@
     document.getElementById('colchon-usado-num').textContent = diasActual.toLocaleString('es-CL');
     document.getElementById('colchon-max-num').textContent   = Math.floor(diasMax).toLocaleString('es-CL');
 
-    const pctUsado  = diasMax > 0 ? Math.min((diasActual / diasMax) * 100, 100) : 0;
-    const pctExceso = diasMax > 0 && diasActual > diasMax
-      ? Math.min(((diasActual - diasMax) / diasMax) * 100, 100) : 0;
+    const pctUsado  = diasMaxEnt > 0 ? Math.min((diasActual / diasMaxEnt) * 100, 100) : 0;
+    const pctExceso = diasMaxEnt > 0 && diasActual > diasMaxEnt
+      ? Math.min(((diasActual - diasMaxEnt) / diasMaxEnt) * 100, 100) : 0;
     document.getElementById('progress-fill').style.width   = pctUsado  + '%';
     document.getElementById('progress-excess').style.width = pctExceso + '%';
 
     const restoDias = Math.floor(colchon);
-    const pctLabel  = diasMax > 0 ? ((diasActual / diasMax) * 100).toFixed(1) + '%' : '';
+    const pctLabel  = diasMaxEnt > 0 ? ((diasActual / diasMaxEnt) * 100).toFixed(1) + '%' : '';
     document.getElementById('progress-pct').textContent = colchon >= 0
       ? `✔ Aún quedan ${restoDias.toLocaleString('es-CL')} días disponibles (${pctLabel} del máximo usado)`
       : `⚠ Se excedió el máximo en ${Math.abs(restoDias).toLocaleString('es-CL')} días`;
@@ -1752,6 +2035,10 @@
       [1,2,3].forEach(p => { document.getElementById(`im${cat}${p}`).value = ''; });
     document.getElementById('res-detalle-im').textContent = '—';
     document.getElementById('meta-tasa').value = '';
+    document.getElementById('meta-tasa').style.display = 'none';
+    document.getElementById('meta-select').value = '';
+    document.getElementById('empresa-nombre').value = '';
+    document.getElementById('aviso-masa0').style.display = 'none';
     document.getElementById('tasa-actual-select').value = '';
     document.getElementById('monto-actual').value = '';
     actualizarCostoTramos();
@@ -1791,7 +2078,315 @@
     document.getElementById('anio-p1').textContent = fmt(inicioP3 - 2);
   }
 
+  // ══════════════════════════════════════════════════════════
+  //  INFORME PDF — se arma con los datos del último cálculo justo
+  //  antes de imprimir (botón "Guardar PDF" o Ctrl+P). En pantalla
+  //  no se ve; al imprimir se oculta la calculadora y sale solo esto.
+  // ══════════════════════════════════════════════════════════
+  function generarInforme() {
+    const cont = document.getElementById('informe');
+    const esc  = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const fmt2 = v => (v ?? 0).toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const num  = v => (v ?? 0).toLocaleString('es-CL', { maximumFractionDigits: 2 });
+    const pct  = v => fmt2(v) + '%';
+    const diasTxt = n => `${num(n)} ${Math.abs(n) === 1 ? 'día' : 'días'}`;
+    // Los textos del hero traen íconos al inicio (✔ ⚠ 📉 …): en el informe van sin ellos
+    const sinIcono = s => s.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+
+    const fechaTxt = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+    const empresa  = document.getElementById('empresa-nombre').value.trim();
+    const logo     = document.querySelector('.ist-logo').src;
+    // En papel "Hoy" pierde sentido: se reemplaza por la fecha de emisión
+    const hoyCorto = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
+    const anios    = [1, 2, 3].map(i => document.getElementById('anio-p' + i).textContent.replace('Hoy', hoyCorto));
+    const meta     = getMeta();        // elegida, o automática = tope del tramo actual
+    const metaAuto = metaEsAuto();
+    const c = ultimoCalculo;
+    const k = ultimoColchon;
+
+    let html = `
+      <div class="inf-header">
+        <img class="inf-logo" src="${logo}" alt="IST">
+        <div class="inf-titulos">
+          <div class="inf-titulo">Informe de proyección — Cotización Adicional DS67</div>
+          <div class="inf-subtitulo">Decreto Supremo N°67 · Ley 16.744 · Seguro de accidentes del trabajo y enfermedades profesionales</div>
+        </div>
+        <div class="inf-fecha">Emitido el<br><strong>${fechaTxt}</strong></div>
+      </div>
+      <div class="inf-empresa">
+        <span>Empresa: <strong>${empresa ? esc(empresa) : '__________________________________'}</strong></span>
+        <span>Períodos evaluados: ${anios[0]} a ${anios[2]}</span>
+      </div>
+      <div class="inf-aviso">⚠️ <strong>Proyección referencial según DS67</strong> — no reemplaza la evaluación oficial
+        ni es válida ante fiscalización. Los valores dependen de los datos ingresados en la calculadora.</div>`;
+
+    if (!c) {
+      html += `<div class="inf-seccion"><h3>Sin datos suficientes</h3>
+        <p>Para generar el informe, ingresa en la calculadora la <strong>masa de trabajadores</strong> y los
+        <strong>días perdidos</strong> de al menos un período, y la <strong>meta</strong> si quieres ver el margen de días.</p></div>`;
+      cont.innerHTML = html + piePagina();
+      return;
+    }
+
+    const tasaAdic  = c.tramoFinal.tasa;
+    const tasaTotalPagar = redondear2(0.93 + tasaAdic);
+    const masas  = [1, 2, 3].map(i => val('masa' + i));
+    const dias   = [1, 2, 3].map(i => val('dias' + i));
+    const tasas  = [c.t1, c.t2, c.t3];
+    const facts  = [c.im1, c.im2, c.im3];
+    const casos  = [1, 2, 3].map(i => casosIMPeriodo(i));
+
+    // Tramo que corresponde a la meta (con el mismo recargo que el cálculo real)
+    let metaTramo = null;
+    if (meta !== null) {
+      let mi = TRAMOS.findIndex(t => meta >= t.min && meta < t.max);
+      if (mi < 0) mi = TRAMOS.length - 1;
+      metaTramo = c.recargo ? TRAMOS[Math.min(mi + 1, TRAMOS.length - 1)] : TRAMOS[mi];
+    }
+
+    // ── 1. Resumen ────────────────────────────────────────────
+    const heroCls = document.getElementById('card-hero').className;
+    const estadoCls = ['exceeded', 'tight', 'warning', 'ok'].find(s => heroCls.includes(s)) || '';
+    const titulo = sinIcono(document.getElementById('hero-lead').textContent);
+    // Sin la nota de "meta automática" (ya sale en la sección 2) y sin referencias a la pantalla
+    const recClon = document.getElementById('hero-recomendacion').cloneNode(true);
+    recClon.querySelectorAll('.meta-auto-nota').forEach(n => n.remove());
+    const detalle = sinIcono(recClon.textContent).replace(/en el Paso 1/g, 'en la calculadora');
+
+    let kpiDias = '—', kpiDiasSub = meta === null ? 'Ya está en el tramo más alto' : 'Faltan datos para calcularlo';
+    if (masas[2] === 0) { kpiDiasSub = 'Período 3 sin trabajadores'; }
+    else if (k) {
+      kpiDias = num(Math.floor(k.colchon));
+      kpiDiasSub = k.colchon >= 0
+        ? `de un máximo de ${diasTxt(Math.floor(k.diasMax))} en el Período 3`
+        : 'negativo: se superó el límite de la meta';
+    } else if (meta !== null) { kpiDiasSub = 'Faltan datos de los Períodos 1 a 3'; }
+
+    html += `
+      <div class="inf-seccion">
+        <h3><span class="inf-num">1</span>Resumen</h3>
+        <div class="inf-estado ${estadoCls}">
+          <div class="inf-estado-titulo">${esc(titulo)}</div>
+          <div>${esc(detalle)}</div>
+        </div>
+        <div class="inf-kpis">
+          <div class="inf-kpi">
+            <div class="inf-kpi-label">Tasa de siniestralidad total</div>
+            <div class="inf-kpi-valor">${num(c.tasaTotal)} pts</div>
+            <div class="inf-kpi-sub">Incapacidades temporales ${num(c.tsIT)} pts + invalideces y muertes ${num(c.tasaIM)} pts</div>
+          </div>
+          <div class="inf-kpi">
+            <div class="inf-kpi-label">Tramo proyectado</div>
+            <div class="inf-kpi-valor">${c.tramoFinal.label}</div>
+            <div class="inf-kpi-sub">${c.recargo ? 'Incluye recargo por muerte (+1 tramo)' : 'Tabla del Art. 5° DS67'}</div>
+          </div>
+          <div class="inf-kpi naranjo">
+            <div class="inf-kpi-label">Cotización adicional</div>
+            <div class="inf-kpi-valor">${pct(tasaAdic)}</div>
+            <div class="inf-kpi-sub">Total a pagar: ${pct(tasaTotalPagar)} (0,90% básica + 0,03% Ley SANNA + adicional)</div>
+          </div>
+          <div class="inf-kpi naranjo">
+            <div class="inf-kpi-label">Días disponibles · P3</div>
+            <div class="inf-kpi-valor">${kpiDias}</div>
+            <div class="inf-kpi-sub">${kpiDiasSub}</div>
+          </div>
+        </div>
+      </div>`;
+
+    // ── 2. Días por gestionar en el Período 3 ─────────────────
+    html += `<div class="inf-seccion"><h3><span class="inf-num">2</span>Días por gestionar en el Período 3 (en curso, ${anios[2]})</h3>`;
+    if (masas[2] === 0) {
+      html += `<p>La masa del Período 3 es <strong>0</strong> (sin trabajadores), así que no hay días perdidos que gestionar.
+        Su tasa cuenta como 0 y el resultado depende solo de los Períodos 1 y 2.</p>`;
+      if (meta !== null && !metaAuto) {
+        html += `<p>Con una tasa total de <strong>${num(c.tasaTotal)} pts</strong>, la empresa
+          ${c.tasaTotal <= meta ? '<strong>cumple</strong>' : '<strong>no cumple</strong>'} la meta de ${num(meta)} pts.</p>`;
+      }
+    } else if (k) {
+      // Mismo denominador que el máximo que se muestra (días enteros)
+      const maxEnt = Math.floor(k.diasMax);
+      const usadoPct = maxEnt > 0 ? (k.diasActual / maxEnt) * 100 : (k.diasActual > 0 ? 100 : 0);
+      const barraUsado = Math.max(0, Math.min(100, usadoPct));
+      const margen = Math.floor(k.colchon);
+      const filaMargen = margen >= 0
+        ? `<td class="etiqueta">Días que aún se pueden registrar sin pasar la meta</td><td class="num">${diasTxt(margen)}</td>`
+        : `<td class="etiqueta">Días que sobran respecto de la meta<small>Habría que tener esta cantidad de días menos en el Período 3</small></td><td class="num">${diasTxt(-margen)}</td>`;
+      html += `
+        <table class="inf-tabla">
+          <tr class="meta"><td class="etiqueta">${metaAuto ? 'Meta automática: no subir del tramo actual' : 'Meta: tasa total a no superar'}<small>${metaAuto ? 'No se eligió meta: se usa el tope del tramo actual' : 'Cotización adicional asociada a la meta'}</small></td>
+              <td class="num">${num(meta)} pts<br>${pct(metaTramo.tasa)}</td></tr>
+          <tr><td class="etiqueta">Máximo de días perdidos permitidos en el Período 3<small>Considera lo ya ocurrido en los Períodos 1 y 2 y las invalideces/muertes</small></td>
+              <td class="num">${k.t3Max < 0 ? 'Ninguno' : diasTxt(Math.floor(k.diasMax))}</td></tr>
+          <tr><td class="etiqueta">Días perdidos registrados a la fecha en el Período 3</td>
+              <td class="num">${diasTxt(k.diasActual)}</td></tr>
+          <tr class="destacada">${filaMargen}</tr>
+          ${k.tramoSube && k.diasTramo !== null
+            ? `<tr><td class="etiqueta">Días perdidos más que harían subir la cotización<small>Al llegar a ${k.puntosSube} puntos la empresa pasa al tramo siguiente${
+                k.diasTramo === margen ? ' (coincide con la meta)' : k.diasTramo > margen ? ' (pasar la meta no basta para subir de tramo)' : ' (antes de llegar a la meta)'}</small></td>
+                <td class="num">desde ${diasTxt(k.diasTramo + 1)}<br>${pct(tasaAdic)} → ${pct(k.tramoSube.tasa)}</td></tr>`
+            : `<tr><td class="etiqueta">Días perdidos más que harían subir la cotización</td><td class="num">Ya está en el tramo más alto</td></tr>`}
+        </table>`;
+      if (k.t3Max >= 0) {
+        html += `
+          <div class="inf-barra"><div class="inf-barra-usado" style="width:${barraUsado}%"></div></div>
+          <div class="inf-barra-leyenda"><span>Usado: ${fmt2(usadoPct)}% del máximo (${num(k.diasActual)} de ${num(maxEnt)} días)</span><span>Disponible: ${fmt2(Math.max(0, 100 - usadoPct))}% (${diasTxt(Math.max(0, margen))})</span></div>`;
+      } else {
+        html += `<p><strong>La meta ya no se puede cumplir en este ciclo</strong>, aunque el Período 3 termine con 0 días perdidos:
+          ${esc(document.getElementById('res-colchon-sub').textContent)}.</p>`;
+      }
+      html += `<p style="margin-top:6px">El <strong>margen</strong> es la distancia que queda, medida en días perdidos, antes de que la
+        tasa total supere la meta. <strong>No es una cantidad de días "permitidos"</strong>: cada accidente o enfermedad profesional con días
+        perdidos lo reduce, y como el Período 3 sigue abierto, el margen puede agotarse en cualquier momento.</p>`;
+    } else if (meta === null) {
+      html += `<p>La empresa ya está en el <strong>tramo más alto</strong> (${pct(tasaAdic)}): la cotización adicional no puede subir más.
+        Para ver cuántos días la separan de un tramo más bajo, elige una meta en la calculadora.</p>`;
+    } else {
+      html += `<p>Falta información para calcular el margen: ${esc(document.getElementById('res-colchon-sub').textContent)}.</p>`;
+    }
+    // ¿Qué hacer ahora? — acciones de gestión según la situación (no reemplaza el criterio de Prevención)
+    if (masas[2] !== 0) {
+      const superada = k && k.colchon < 0;
+      const acciones = superada
+        ? ['Revisar con el área de Prevención las causas de los accidentes con días perdidos del Período 3 y priorizar medidas que eviten nuevos casos, para no seguir subiendo de tramo.',
+           'Hacer seguimiento a los trabajadores con licencia por accidente o enfermedad profesional, para un retorno oportuno y seguro al trabajo.']
+        : ['Revisar con el área de Prevención las causas de los accidentes con días perdidos del Período 3 y confirmar que las medidas correctivas estén implementadas.',
+           'Cada nuevo día perdido reduce el margen: conviene actualizar esta proyección cada mes para anticipar cambios en la cotización.'];
+      html += `<div class="inf-accion"><strong>¿Qué hacer ahora?</strong><ul>${acciones.map(a => `<li>${a}</li>`).join('')}</ul></div>`;
+    }
+    html += `</div>`;
+
+    // ── 3. Tramos cercanos (en la pág. 1, junto al margen: es lo que sirve para decidir) ────────────────────────────────────
+    const idxReal = TRAMOS.indexOf(c.tramoFinal);
+    const desde = Math.max(0, idxReal - 2);
+    const hasta = Math.min(TRAMOS.length - 1, idxReal + 2);
+    let filasTramos = '';
+    for (let i = desde; i <= hasta; i++) {
+      const t = TRAMOS[i];
+      const marcas = [];
+      if (i === idxReal) marcas.push('◀ Tramo proyectado');
+      if (metaTramo && t === metaTramo && !metaAuto) marcas.push('Tramo de la meta');
+      filasTramos += `<tr class="${i === idxReal ? 'destacada' : (metaTramo && t === metaTramo && !metaAuto ? 'meta' : '')}">
+        <td>${t.label} pts</td><td class="num">${pct(t.tasa)}</td><td class="num">${pct(redondear2(0.93 + t.tasa))}</td>
+        <td>${marcas.join(' · ')}</td></tr>`;
+    }
+    html += `
+      <div class="inf-seccion">
+        <h3><span class="inf-num">3</span>Tramos cercanos</h3>
+        <table class="inf-tabla">
+          <tr><th>Tasa de siniestralidad total</th><th>Cotización adicional</th><th>Total a pagar</th><th>Situación</th></tr>
+          ${filasTramos}
+        </table>
+      </div>`;
+
+    // ── 4. Datos ingresados y resultado por período ───────────
+    const celda = (v, f) => v === null ? '—' : f(v);
+    const fila = (etq, sub, vals, cls = '') =>
+      `<tr class="${cls}"><td class="etiqueta">${etq}${sub ? `<small>${sub}</small>` : ''}</td>${vals.map(v => `<td class="num">${v}</td>`).join('')}</tr>`;
+    html += `
+      <div class="inf-seccion">
+        <h3><span class="inf-num">4</span>Datos ingresados y resultado por período</h3>
+        <table class="inf-tabla">
+          <tr><th style="width:44%">Concepto</th>
+              <th>Período 1<small>${anios[0]}</small></th>
+              <th>Período 2<small>${anios[1]}</small></th>
+              <th>Período 3 (en curso)<small>${anios[2]}</small></th></tr>
+          ${fila('Promedio anual de trabajadores (masa)', 'Obtenido de los trabajadores declarados en cada uno de los 12 meses', masas.map(m => m === 0 ? '0 (sin trabajadores)' : celda(m, num)))}
+          ${fila('Días perdidos', 'Por accidentes del trabajo o enfermedades profesionales; no incluye accidentes de trayecto', dias.map((d, i) => masas[i] === 0 ? '—' : celda(d, num)))}
+          ${fila('Tasa por incapacidades temporales (puntos)', 'Días perdidos ÷ promedio de trabajadores × 100', tasas.map(t => celda(t, fmt2)), 'destacada')}
+          ${fila('Casos de invalidez o muerte', 'Total de casos ingresados', casos.map((n, i) => masas[i] === 0 ? '—' : num(n)))}
+          ${fila('Factor de invalideces y muertes (puntos)', 'Cada caso pesa según su gravedad; se divide por el promedio de trabajadores × 100', facts.map(f => f === null ? '0,00' : fmt2(f)))}
+        </table>
+      </div>`;
+
+    // ── 5. Cómo se llegó al resultado ─────────────────────────
+    const hayIM = facts.some(f => f !== null);
+    html += `
+      <div class="inf-seccion">
+        <h3><span class="inf-num">5</span>Cómo se llegó al resultado</h3>
+        <ol class="inf-pasos">
+          <li><strong>Tasa por incapacidades temporales (accidentes con días perdidos):</strong> promedio de los 3 períodos, redondeado al entero.<br>
+            <span class="inf-formula">(${tasas.map(t => fmt2(t ?? 0)).join(' + ')}) ÷ 3 = ${fmt2(c.tsITcrudo)} → ${num(c.tsIT)} pts</span></li>
+          <li><strong>Tasa por invalideces y muertes:</strong> ${hayIM
+              ? `promedio de los factores de los 3 períodos y se busca en la tabla del Art. 2° letra j.<br>
+                 <span class="inf-formula">(${facts.map(f => fmt2(f ?? 0)).join(' + ')}) ÷ 3 = ${fmt2(c.promedioFactorIM)} → ${num(c.tasaIM)} pts</span>`
+              : `no se registraron invalideces permanentes ni fallecimientos, así que este componente aporta <span class="inf-formula">0 pts</span>.`}</li>
+          <li><strong>Tasa de siniestralidad total:</strong>
+            <span class="inf-formula">${num(c.tsIT)} + ${num(c.tasaIM)} = ${num(c.tasaTotal)} pts</span></li>
+          <li><strong>Tramo y cotización adicional (Art. 5°):</strong> con ${num(c.tasaTotal)} pts la empresa queda en el tramo
+            <strong>${TRAMOS[c.tramoIdx].label}</strong>, que corresponde a <strong>${pct(TRAMOS[c.tramoIdx].tasa)}</strong>.
+            ${c.recargo ? `Se aplicó el <strong>recargo por muerte</strong> (Art. 5° inc. 2°), que sube un tramo: <strong>${c.tramoFinal.label} → ${pct(tasaAdic)}</strong>.` : ''}</li>
+          <li><strong>Total a pagar:</strong> seguro Ley 16.744
+            <span class="inf-formula">0,90% (básica) + ${pct(tasaAdic)} (adicional) = ${pct(redondear2(0.90 + tasaAdic))}</span>,
+            más <span class="inf-formula">0,03%</span> de la Ley SANNA (se informa por separado) =
+            <strong>${pct(tasaTotalPagar)}</strong> de las remuneraciones imponibles.</li>
+        </ol>
+      </div>`;
+
+    // ── 6. Consideraciones ────────────────────────────────────
+    const notas = [];
+    const vacios = [0, 1, 2].filter(i => tasas[i] === null).map(i => 'Período ' + (i + 1));
+    if (vacios.length) notas.push(`${vacios.join(' y ')} sin datos: se consideró 0 (el promedio siempre se divide por 3).`);
+    const sinTrab = [0, 1, 2].filter(i => masas[i] === 0).map(i => 'Período ' + (i + 1));
+    if (sinTrab.length) notas.push(`<strong>${sinTrab.join(' y ')} con masa 0 (sin trabajadores):</strong> aquí su tasa se consideró 0 dentro del promedio de 3 períodos. ` +
+      'Ojo: según la SUSESO, un período sin trabajadores se considera como si la empresa no hubiera estado adherida al seguro. ' +
+      'En la evaluación oficial eso puede significar promediar solo 2 períodos, o que la empresa no sea evaluada y mantenga su cotización actual (Art. 7°).');
+    if (document.getElementById('aviso-masa0').style.display === 'block')
+      notas.push('Hay períodos con masa 0 que traen días perdidos o casos: esos datos no se consideraron. Conviene revisar la masa.');
+    notas.push('<strong>Menos de 3 años de afiliación:</strong> el DS67 considera solo 2 períodos (Art. 2° letra d); ' +
+      'esta calculadora usa siempre 3, así que el resultado puede diferir de la evaluación oficial.');
+    notas.push('<strong>Períodos sin datos o sin actividad:</strong> el DS67 y la SUSESO tienen reglas específicas; ' +
+      'aquí se consideran como 0, así que el resultado podría diferir del cálculo oficial.');
+    notas.push('<strong>Días perdidos que cuentan:</strong> no se incluyen accidentes de trayecto ni los ocurridos trabajando para otra empresa (Art. 2° letra a). ' +
+      'Si las cifras vienen de un reporte general de accidentabilidad, conviene depurarlas.');
+    notas.push('<strong>Fallecimientos:</strong> si una muerte por accidente del trabajo se debió a falta de medidas preventivas, la cotización sube un tramo más (Art. 5°). ' +
+      (c.recargo ? 'Este recargo <strong>sí</strong> se aplicó aquí.' : 'Este recargo no se aplicó aquí.'));
+    notas.push('<strong>Período 3 abierto:</strong> su promedio de trabajadores es una estimación al cierre, y el resultado cambiará con cada nuevo día perdido o caso.');
+    html += `
+      <div class="inf-seccion">
+        <h3><span class="inf-num">6</span>Consideraciones</h3>
+        <ul class="inf-notas">${notas.map(n => `<li>${n}</li>`).join('')}</ul>
+      </div>`;
+
+    // ── 7. Glosario ───────────────────────────────────────────
+    html += `
+      <div class="inf-seccion">
+        <h3><span class="inf-num">7</span>¿Qué significa cada término?</h3>
+        <div class="inf-glosario">
+          <div><strong>DS67</strong>Reglamento que define cómo se calcula, cada 2 años, la cotización adicional de la empresa según sus accidentes.</div>
+          <div><strong>Período</strong>12 meses, del 1 de julio al 30 de junio. Se evalúan los 3 últimos.</div>
+          <div><strong>Masa (promedio anual de trabajadores)</strong>Promedio de trabajadores considerado en el cálculo, obtenido de los registros de cada mes del período. No es la dotación al cierre del año.</div>
+          <div><strong>Días perdidos</strong>Días en que un trabajador estuvo temporalmente incapacitado para trabajar por un accidente del trabajo o una enfermedad profesional. No se cuentan los accidentes de trayecto.</div>
+          <div><strong>Tasa de siniestralidad total</strong>Puntaje que resume la accidentabilidad: incapacidades temporales + invalideces y muertes.</div>
+          <div><strong>Tramo</strong>Rango de puntaje que define la cotización adicional (tabla del Art. 5°).</div>
+          <div><strong>Cotización adicional</strong>Porcentaje extra sobre las remuneraciones imponibles que se suma a la básica de 0,90% (y al 0,03% de la Ley SANNA).</div>
+          <div><strong>Meta y margen</strong>Meta: puntaje que la empresa no quiere superar. Margen: días perdidos que aún puede tener en el Período 3 sin pasarla.</div>
+        </div>
+      </div>`;
+
+    cont.innerHTML = html + piePagina();
+  }
+
+  function piePagina() {
+    return `<div class="inf-pie">
+      <span>Calculadora DS67 · IST — Proyección referencial, no válida ante fiscalización.</span>
+      <span>Consultas: Tomás González · tomas.gonzalez.s@ist.cl</span>
+    </div>`;
+  }
+
+  // El informe se arma antes de cualquier impresión (botón o Ctrl+P) y el
+  // título de la pestaña se usa como nombre sugerido del PDF.
+  const TITULO_PAGINA = document.title;
+  window.addEventListener('beforeprint', () => {
+    generarInforme();
+    const empresa = document.getElementById('empresa-nombre').value.trim().replace(/[\\/:*?"<>|]/g, '');
+    const h = new Date();
+    const fecha = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`;
+    document.title = `Informe DS67${empresa ? ' - ' + empresa : ''} - ${fecha}`;
+  });
+  window.addEventListener('afterprint', () => { document.title = TITULO_PAGINA; });
+
   poblarSelectTasaActual();
+  poblarSelectMeta();
   mostrarAniosPeriodos();
   recalcular();
   // La columna de costo mensual y el panel de análisis empiezan ocultos por defecto
